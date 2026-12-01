@@ -381,8 +381,17 @@ class GatewayConnection {
     _heartbeat?.stop();
     await _subscription?.cancel();
     _subscription = null;
-    await _channel?.sink.close(1000);
+    // Fork: an explicit close abandons a connect still in its handshake, and
+    // closes the socket as _tearDownSocket does: on a pending handshake the
+    // close never completes (tyne-chat/tyne#1017).
+    _connectGeneration++;
+    final WebSocketChannel? channel = _channel;
     _channel = null;
+    try {
+      await channel?.sink
+          .close(1000)
+          .timeout(const Duration(seconds: 3), onTimeout: () {});
+    } catch (_) {}
     _zstdDecoder?.dispose();
     _zstdDecoder = null;
     _zstdEncoder?.dispose();
