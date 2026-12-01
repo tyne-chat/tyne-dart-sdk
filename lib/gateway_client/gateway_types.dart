@@ -153,7 +153,9 @@ GuildMemberResponse? _voiceStateMember(Object? member) {
   }
   try {
     return GuildMemberResponse.fromJson(member.cast<String, Object?>());
-  } on Object {
+  } on Object catch (error) {
+    // Fork: say what was skipped (tyne-chat/tyne#193).
+    ForkGatewayParseSkips.report('VoiceState member', error);
     return null;
   }
 }
