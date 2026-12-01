@@ -58,6 +58,19 @@ void main() {
     expect(skips.single.$1, 'GuildMemberResponse');
   });
 
+  test('a voice state member that does not parse is dropped and reported', () {
+    final VoiceState state = VoiceState.fromJson(<String, dynamic>{
+      'user_id': '2',
+      'channel_id': 'c1',
+      'guild_id': 'g1',
+      'member': _member('2', joinedAt: 'not a date'),
+    });
+
+    expect(state.userId, '2');
+    expect(state.member, isNull);
+    expect(skips.map((s) => s.$1), <String>['VoiceState member']);
+  });
+
   test('a READY list item that does not parse is reported', () {
     final GatewayEvent event = parser.parse('READY', <String, dynamic>{
       'session_id': 's1',
