@@ -16,6 +16,14 @@ Everything under `lib/` is generated from the Tyne server's OpenAPI spec, except
 regeneration keeps (tyne-chat/tyne#958). That includes `lib/models/**`, every `*_api.dart`,
 `lib/export.dart`, `lib/fluxer_client.dart` and every `*.g.dart`.
 
+`lib/constants/` and `lib/constants.dart` (permission bits, message and user flags, gateway constants,
+limit keys) are generated too, from the server's `packages/constants`: upstream generates them from
+upstream's server (`scripts/constants_sdk.sh`, from 5d68c58b), the fork from the Tyne server, so the
+fork's own permission bits (server commands) and user flags (`IMPORTED`) are in `PermissionBits` and
+`UserFlagBits` and in their `all` masks (tyne-chat/tyne#1174). To add or change one, change
+`packages/constants` in the server repository and regenerate. `lib/gateway_client/gateway_opcodes.dart`
+is written by the same step, from the server's gateway opcodes.
+
 - **Never edit generated files by hand**, not even "just one field" or "just to fix the build": the
   next regeneration or rebase deletes the edit. "I edited the model" is never a valid description of
   a change under `lib/models`.
@@ -54,12 +62,14 @@ To add or change a field, model, endpoint or parameter:
 Commit and push in that order: the server repository, then this SDK, then tyne-mobile, whose
 submodule pointer must name an SDK commit that is already pushed.
 
-The regeneration script writes `.fork-openapi.json` (the spec the SDK was generated from) and
-`.fork-openapi-source`; never edit either. The stored spec exists because the same API can be written
+The regeneration script writes `.fork-openapi.json` (the spec the SDK was generated from),
+`.fork-openapi-source` and `.fork-constants.json` (the server's constants the SDK's constants were
+generated from); never edit any of them. The stored spec exists because the same API can be written
 in more than one key order and the generator follows that order, so a server rebase alone must not
 change the SDK. Its `--check` mode, which needs a clean tree, fails if regenerating from the stored
 spec does not reproduce `lib/` exactly (a generated file was edited by hand) or if the stored spec is
-no longer the same API as today's (the API changed: regenerate and commit).
+no longer the same API as today's (the API changed: regenerate and commit), and likewise if the server's
+constants changed since they were stored.
 
 ## Tests and checks
 
