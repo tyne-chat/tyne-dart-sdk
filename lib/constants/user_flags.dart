@@ -22,6 +22,7 @@ abstract final class UserFlagBits {
   static const int appStoreReviewer = 1 << 53;
   static const int matureContentUnlocked = 1 << 60;
   static const int limitExempt = 1 << 62;
+  static const int imported = 1 << 30;
 }
 
 abstract final class PublicUserFlagBits {
@@ -31,6 +32,7 @@ abstract final class PublicUserFlagBits {
   static const int friendlyBot = 1 << 4;
   static const int friendlyBotManualApproval = 1 << 5;
   static const int spammer = 1 << 6;
+  static const int imported = 1 << 30;
 }
 
 abstract final class GuildFolderFlagBits {
