@@ -41,6 +41,9 @@ abstract final class PermissionBits {
   static const int updateRtcRegion = 1 << 53;
   static const int viewChannelMembers = 1 << 54;
   static const int moderateStage = 1 << 55;
+  static const int createCommands = 1 << 62;
+  static const int manageCommands = 1 << 61;
+  static const int useExternalCommands = 1 << 59;
   static const int all =
       createInstantInvite |
       kickMembers |
@@ -80,7 +83,10 @@ abstract final class PermissionBits {
       bypassSlowmode |
       updateRtcRegion |
       viewChannelMembers |
-      moderateStage;
+      moderateStage |
+      createCommands |
+      manageCommands |
+      useExternalCommands;
   static const int defaults =
       createInstantInvite |
       addReactions |
@@ -97,7 +103,8 @@ abstract final class PermissionBits {
       changeNickname |
       requestToSpeak |
       useExternalStickers |
-      viewChannelMembers;
+      viewChannelMembers |
+      useExternalCommands;
   static const int elevated =
       kickMembers |
       banMembers |
@@ -108,7 +115,8 @@ abstract final class PermissionBits {
       manageRoles |
       manageWebhooks |
       manageExpressions |
-      moderateMembers;
+      moderateMembers |
+      manageCommands;
 }
 
 abstract final class ThreadPermissionBits {
