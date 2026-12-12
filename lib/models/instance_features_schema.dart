@@ -26,6 +26,7 @@ class InstanceFeaturesSchema {
     required this.presignedAttachmentUploads,
     required this.emailsEnabled,
     required this.phoneVerificationEnabled,
+    this.nsfwClassifierEnabled,
     this.proxyAttachmentsThroughApi,
     this.discoveryEnabled,
     this.desktopModulesEnabled,
@@ -45,6 +46,10 @@ class InstanceFeaturesSchema {
 
   factory InstanceFeaturesSchema.fromJson(Map<String, Object?> json) =>
       _$InstanceFeaturesSchemaFromJson(json);
+
+  /// Whether the instance checks uploaded media for explicit content, without which a community content filter does nothing. Missing means true
+  @JsonKey(includeIfNull: false, name: 'nsfw_classifier_enabled')
+  final bool? nsfwClassifierEnabled;
 
   /// Whether voice/video calling is enabled
   @JsonKey(name: 'voice_enabled', defaultValue: false)
