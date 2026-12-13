@@ -98,6 +98,10 @@ InstanceFeaturesSchema _$InstanceFeaturesSchemaFromJson(
             ? null
             : EffectiveVerificationBasisSchema.fromJson(v as String),
       ),
+      nsfwClassifierEnabled: $checkedConvert(
+        'nsfw_classifier_enabled',
+        (v) => v as bool?,
+      ),
     );
     return val;
   },
@@ -126,6 +130,7 @@ InstanceFeaturesSchema _$InstanceFeaturesSchemaFromJson(
     'guildJoinGate': 'guild_join_gate',
     'emailDeliveryState': 'email_delivery_state',
     'verificationBasis': 'verification_basis',
+    'nsfwClassifierEnabled': 'nsfw_classifier_enabled',
   },
 );
 
@@ -157,4 +162,5 @@ Map<String, dynamic> _$InstanceFeaturesSchemaToJson(
   'guild_join_gate': ?instance.guildJoinGate,
   'email_delivery_state': ?instance.emailDeliveryState,
   'verification_basis': ?instance.verificationBasis,
+  'nsfw_classifier_enabled': ?instance.nsfwClassifierEnabled,
 };

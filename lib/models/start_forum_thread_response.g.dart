@@ -20,7 +20,7 @@ StartForumThreadResponse _$StartForumThreadResponseFromJson(
             ? ChannelType.$unknown
             : ChannelType.fromJson((v as num).toInt()),
       ),
-      rtcRegion: $checkedConvert('rtc_region', (v) => v as String?),
+      rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
       topic: $checkedConvert('topic', (v) => v as String?),
       url: $checkedConvert('url', (v) => v as String?),
       icon: $checkedConvert('icon', (v) => v as String?),
@@ -34,8 +34,8 @@ StartForumThreadResponse _$StartForumThreadResponseFromJson(
         'voice_connection_limit',
         (v) => (v as num?)?.toInt(),
       ),
+      rtcRegion: $checkedConvert('rtc_region', (v) => v as String?),
       name: $checkedConvert('name', (v) => v as String?),
-      rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
       moderatorsSeeAnonymousVotes: $checkedConvert(
         'moderators_see_anonymous_votes',
         (v) => v as bool?,
@@ -87,17 +87,15 @@ StartForumThreadResponse _$StartForumThreadResponseFromJson(
         ),
       ),
       flags: $checkedConvert('flags', (v) => (v as num?)?.toInt()),
-      message: $checkedConvert(
-        'message',
+      threadMetadata: $checkedConvert(
+        'thread_metadata',
         (v) => v == null
             ? null
-            : MessageResponseSchema.fromJson(v as Map<String, dynamic>),
+            : ThreadMetadataResponse.fromJson(v as Map<String, dynamic>),
       ),
-      appliedTags: $checkedConvert(
-        'applied_tags',
-        (v) => (v as List<dynamic>?)
-            ?.map((e) => e as SnowflakeStringType)
-            .toList(),
+      ownerPersonaId: $checkedConvert(
+        'owner_persona_id',
+        (v) => v as SnowflakeStringType?,
       ),
       messageCount: $checkedConvert(
         'message_count',
@@ -156,23 +154,29 @@ StartForumThreadResponse _$StartForumThreadResponseFromJson(
                 v as String,
               ),
       ),
-      threadMetadata: $checkedConvert(
-        'thread_metadata',
+      message: $checkedConvert(
+        'message',
         (v) => v == null
             ? null
-            : ThreadMetadataResponse.fromJson(v as Map<String, dynamic>),
+            : MessageResponseSchema.fromJson(v as Map<String, dynamic>),
+      ),
+      appliedTags: $checkedConvert(
+        'applied_tags',
+        (v) => (v as List<dynamic>?)
+            ?.map((e) => e as SnowflakeStringType)
+            .toList(),
       ),
     );
     return val;
   },
   fieldKeyMap: const {
-    'rtcRegion': 'rtc_region',
+    'rtcP2p': 'rtc_p2p',
     'ownerId': 'owner_id',
     'guildId': 'guild_id',
     'parentId': 'parent_id',
     'userLimit': 'user_limit',
     'voiceConnectionLimit': 'voice_connection_limit',
-    'rtcP2p': 'rtc_p2p',
+    'rtcRegion': 'rtc_region',
     'moderatorsSeeAnonymousVotes': 'moderators_see_anonymous_votes',
     'lastMessageId': 'last_message_id',
     'lastPinTimestamp': 'last_pin_timestamp',
@@ -181,7 +185,8 @@ StartForumThreadResponse _$StartForumThreadResponseFromJson(
     'contentWarningLevel': 'content_warning_level',
     'contentWarningText': 'content_warning_text',
     'rateLimitPerUser': 'rate_limit_per_user',
-    'appliedTags': 'applied_tags',
+    'threadMetadata': 'thread_metadata',
+    'ownerPersonaId': 'owner_persona_id',
     'messageCount': 'message_count',
     'totalMessageSent': 'total_message_sent',
     'memberCount': 'member_count',
@@ -193,7 +198,7 @@ StartForumThreadResponse _$StartForumThreadResponseFromJson(
     'defaultSortOrder': 'default_sort_order',
     'defaultForumLayout': 'default_forum_layout',
     'defaultTagSetting': 'default_tag_setting',
-    'threadMetadata': 'thread_metadata',
+    'appliedTags': 'applied_tags',
   },
 );
 
@@ -242,4 +247,5 @@ Map<String, dynamic> _$StartForumThreadResponseToJson(
   'default_forum_layout': ?instance.defaultForumLayout,
   'default_tag_setting': ?instance.defaultTagSetting,
   'message': ?instance.message,
+  'owner_persona_id': ?instance.ownerPersonaId,
 };

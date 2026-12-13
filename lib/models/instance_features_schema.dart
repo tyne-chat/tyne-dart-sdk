@@ -42,6 +42,7 @@ class InstanceFeaturesSchema {
     this.guildJoinGate,
     this.emailDeliveryState,
     this.verificationBasis,
+    this.nsfwClassifierEnabled,
   });
 
   factory InstanceFeaturesSchema.fromJson(Map<String, Object?> json) =>
@@ -142,6 +143,10 @@ class InstanceFeaturesSchema {
   /// What an account needs to finish setting up right now. Missing means confirmed_email while emails_enabled, otherwise local_credential
   @JsonKey(includeIfNull: false, name: 'verification_basis')
   final EffectiveVerificationBasisSchema? verificationBasis;
+
+  /// Whether the instance checks uploaded media for explicit content, without which a community content filter does nothing. Missing means true
+  @JsonKey(includeIfNull: false, name: 'nsfw_classifier_enabled')
+  final bool? nsfwClassifierEnabled;
 
   Map<String, Object?> toJson() => _$InstanceFeaturesSchemaToJson(this);
 }

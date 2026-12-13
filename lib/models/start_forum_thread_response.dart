@@ -24,7 +24,7 @@ class StartForumThreadResponse {
   const StartForumThreadResponse({
     required this.id,
     required this.type,
-    this.rtcRegion,
+    this.rtcP2p,
     this.topic,
     this.url,
     this.icon,
@@ -35,8 +35,8 @@ class StartForumThreadResponse {
     this.bitrate,
     this.userLimit,
     this.voiceConnectionLimit,
+    this.rtcRegion,
     this.name,
-    this.rtcP2p,
     this.moderatorsSeeAnonymousVotes,
     this.lastMessageId,
     this.lastPinTimestamp,
@@ -49,8 +49,8 @@ class StartForumThreadResponse {
     this.rateLimitPerUser,
     this.nicks,
     this.flags,
-    this.message,
-    this.appliedTags,
+    this.threadMetadata,
+    this.ownerPersonaId,
     this.messageCount,
     this.totalMessageSent,
     this.memberCount,
@@ -63,7 +63,8 @@ class StartForumThreadResponse {
     this.defaultSortOrder,
     this.defaultForumLayout,
     this.defaultTagSetting,
-    this.threadMetadata,
+    this.message,
+    this.appliedTags,
   });
 
   factory StartForumThreadResponse.fromJson(Map<String, Object?> json) =>
@@ -235,6 +236,10 @@ class StartForumThreadResponse {
   /// The first message of the post
   @JsonKey(includeIfNull: false)
   final MessageResponseSchema? message;
+
+  /// The ID of the persona the owner started the thread as, absent when it was started as the account
+  @JsonKey(includeIfNull: false, name: 'owner_persona_id')
+  final SnowflakeStringType? ownerPersonaId;
 
   Map<String, Object?> toJson() => _$StartForumThreadResponseToJson(this);
 }
