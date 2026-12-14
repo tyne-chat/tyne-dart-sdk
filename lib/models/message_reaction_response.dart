@@ -5,6 +5,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
 import 'int32_type.dart';
+import 'message_reaction_persona_entry.dart';
 import 'message_reaction_response_emoji.dart';
 
 part 'message_reaction_response.g.dart';
@@ -15,10 +16,20 @@ class MessageReactionResponse {
     required this.emoji,
     required this.count,
     required this.me,
+    this.meRoot,
+    this.personaReactions,
   });
 
   factory MessageReactionResponse.fromJson(Map<String, Object?> json) =>
       _$MessageReactionResponseFromJson(json);
+
+  /// Whether the current user reacted as root account
+  @JsonKey(includeIfNull: false, name: 'me_root')
+  final bool? meRoot;
+
+  /// The current user's personas that reacted with this emoji (other people's are not listed)
+  @JsonKey(includeIfNull: false, name: 'persona_reactions')
+  final List<MessageReactionPersonaEntry>? personaReactions;
 
   /// The emoji used for the reaction
   @JsonKey(defaultValue: _$missingMessageReactionResponseEmoji)

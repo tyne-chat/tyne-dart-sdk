@@ -4,6 +4,7 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'message_subprofile_response_schema.dart';
 import 'snowflake_string_type.dart';
 import 'user_partial_response.dart';
 import 'message_type.dart';
@@ -15,6 +16,7 @@ import 'message_sticker_response.dart';
 import 'saved_message_item_response_message_message_reference.dart';
 import 'message_snapshot_response.dart';
 import 'saved_message_item_response_message_call.dart';
+import 'message_guild_command_response_schema.dart';
 
 part 'saved_message_item_response_message.g.dart';
 
@@ -34,6 +36,8 @@ class SavedMessageItemResponseMessage {
     required this.mentions,
     required this.mentionRoles,
     required this.pollQuestion,
+    this.subprofile,
+    this.mentionPersonas,
     this.webhookId,
     this.editedTimestamp,
     this.mentionChannels,
@@ -44,10 +48,19 @@ class SavedMessageItemResponseMessage {
     this.messageReference,
     this.messageSnapshots,
     this.call,
+    this.command,
   });
 
   factory SavedMessageItemResponseMessage.fromJson(Map<String, Object?> json) =>
       _$SavedMessageItemResponseMessageFromJson(json);
+
+  /// Optional subprofile persona information
+  @JsonKey(includeIfNull: false)
+  final MessageSubprofileResponseSchema? subprofile;
+
+  /// The personas mentioned in the message, its embeds or what it forwards, shown as a message sent as them would show them; absent when there are none
+  @JsonKey(includeIfNull: false, name: 'mention_personas')
+  final List<MessageSubprofileResponseSchema>? mentionPersonas;
 
   /// The unique identifier (snowflake) for this message
   @JsonKey(defaultValue: '')
@@ -134,6 +147,10 @@ class SavedMessageItemResponseMessage {
   /// Call information if this message represents a call
   @JsonKey(includeIfNull: false)
   final SavedMessageItemResponseMessageCall? call;
+
+  /// The server command that made this message; absent for other messages and after an edit
+  @JsonKey(includeIfNull: false)
+  final MessageGuildCommandResponseSchema? command;
 
   /// The question of the poll on the message, without its answers or votes. Null when there is no poll
   @JsonKey(includeIfNull: true, name: 'poll_question')
