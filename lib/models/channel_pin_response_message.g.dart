@@ -57,6 +57,24 @@ ChannelPinResponseMessage _$ChannelPinResponseMessageFromJson(
         'mention_roles',
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
       ),
+      subprofile: $checkedConvert(
+        'subprofile',
+        (v) => v == null
+            ? null
+            : MessageSubprofileResponseSchema.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
+      mentionPersonas: $checkedConvert(
+        'mention_personas',
+        (v) => (v as List<dynamic>?)
+            ?.map(
+              (e) => MessageSubprofileResponseSchema.fromJson(
+                e as Map<String, dynamic>,
+              ),
+            )
+            .toList(),
+      ),
       webhookId: $checkedConvert(
         'webhook_id',
         (v) => v as SnowflakeStringType?,
@@ -145,6 +163,14 @@ ChannelPinResponseMessage _$ChannelPinResponseMessageFromJson(
             : ThreadChannelResponse.fromJson(v as Map<String, dynamic>),
       ),
       saved: $checkedConvert('saved', (v) => v as bool?),
+      command: $checkedConvert(
+        'command',
+        (v) => v == null
+            ? null
+            : MessageGuildCommandResponseSchema.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
     );
     return val;
   },
@@ -152,6 +178,7 @@ ChannelPinResponseMessage _$ChannelPinResponseMessageFromJson(
     'channelId': 'channel_id',
     'mentionEveryone': 'mention_everyone',
     'mentionRoles': 'mention_roles',
+    'mentionPersonas': 'mention_personas',
     'webhookId': 'webhook_id',
     'editedTimestamp': 'edited_timestamp',
     'mentionChannels': 'mention_channels',
@@ -163,6 +190,8 @@ ChannelPinResponseMessage _$ChannelPinResponseMessageFromJson(
 Map<String, dynamic> _$ChannelPinResponseMessageToJson(
   ChannelPinResponseMessage instance,
 ) => <String, dynamic>{
+  'subprofile': ?instance.subprofile,
+  'mention_personas': ?instance.mentionPersonas,
   'id': instance.id,
   'channel_id': instance.channelId,
   'author': instance.author,
@@ -189,4 +218,5 @@ Map<String, dynamic> _$ChannelPinResponseMessageToJson(
   'call': ?instance.call,
   'thread': ?instance.thread,
   'saved': ?instance.saved,
+  'command': ?instance.command,
 };
