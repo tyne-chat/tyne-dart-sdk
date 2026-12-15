@@ -4,6 +4,7 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'message_subprofile_response_schema.dart';
 import 'snowflake_string_type.dart';
 import 'user_partial_response.dart';
 import 'message_type.dart';
@@ -18,6 +19,7 @@ import 'message_response_schema_referenced_message_message_reference.dart';
 import 'message_snapshot_response.dart';
 import 'message_response_schema_referenced_message_call.dart';
 import 'thread_channel_response.dart';
+import 'message_guild_command_response_schema.dart';
 
 part 'message_response_schema_referenced_message.g.dart';
 
@@ -36,6 +38,8 @@ class MessageResponseSchemaReferencedMessage {
     required this.tts,
     required this.mentions,
     required this.mentionRoles,
+    this.subprofile,
+    this.mentionPersonas,
     this.webhookId,
     this.editedTimestamp,
     this.mentionChannels,
@@ -51,11 +55,20 @@ class MessageResponseSchemaReferencedMessage {
     this.call,
     this.thread,
     this.saved,
+    this.command,
   });
 
   factory MessageResponseSchemaReferencedMessage.fromJson(
     Map<String, Object?> json,
   ) => _$MessageResponseSchemaReferencedMessageFromJson(json);
+
+  /// Optional subprofile persona information
+  @JsonKey(includeIfNull: false)
+  final MessageSubprofileResponseSchema? subprofile;
+
+  /// The personas mentioned in the message, its embeds or what it forwards, shown as a message sent as them would show them; absent when there are none
+  @JsonKey(includeIfNull: false, name: 'mention_personas')
+  final List<MessageSubprofileResponseSchema>? mentionPersonas;
 
   /// The unique identifier (snowflake) for this message
   @JsonKey(defaultValue: '')
@@ -163,6 +176,10 @@ class MessageResponseSchemaReferencedMessage {
   /// Whether the current user has saved this message. Present only when the request asked for it with with_saved and the saved state could be read
   @JsonKey(includeIfNull: false)
   final bool? saved;
+
+  /// The server command that made this message; absent for other messages and after an edit
+  @JsonKey(includeIfNull: false)
+  final MessageGuildCommandResponseSchema? command;
 
   Map<String, Object?> toJson() =>
       _$MessageResponseSchemaReferencedMessageToJson(this);
