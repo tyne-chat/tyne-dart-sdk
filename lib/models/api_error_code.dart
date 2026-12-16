@@ -753,6 +753,12 @@ enum ApiErrorCode {
   cannotBlockOwnPersona('CANNOT_BLOCK_OWN_PERSONA'),
   @JsonValue('PERSONA_BLOCK_LIMIT_REACHED')
   personaBlockLimitReached('PERSONA_BLOCK_LIMIT_REACHED'),
+  @JsonValue('BACKUP_CODES_NOT_VIEWABLE')
+  backupCodesNotViewable('BACKUP_CODES_NOT_VIEWABLE'),
+  @JsonValue('BACKUP_CODES_EMAIL_CHALLENGE_REMOVED')
+  backupCodesEmailChallengeRemoved('BACKUP_CODES_EMAIL_CHALLENGE_REMOVED'),
+  @JsonValue('BACKUP_CODES_REQUIRE_TWO_FACTOR')
+  backupCodesRequireTwoFactor('BACKUP_CODES_REQUIRE_TWO_FACTOR'),
   @JsonValue('UNKNOWN_REPORT')
   unknownReport('UNKNOWN_REPORT'),
   @JsonValue('UNKNOWN_ROLE')

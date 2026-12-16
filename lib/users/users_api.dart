@@ -702,7 +702,7 @@ abstract class UsersApi {
 
   /// Get backup codes for multi-factor authentication.
   ///
-  /// Generates new MFA backup codes and invalidates the old ones. Requires sudo mode.
+  /// Generates new MFA backup codes and invalidates the old ones. Existing codes cannot be shown again, so `regenerate` must be true. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes')
@@ -712,7 +712,7 @@ abstract class UsersApi {
 
   /// Start backup codes challenge.
   ///
-  /// Starts an email challenge for viewing the existing backup codes.
+  /// Removed: always fails with BACKUP_CODES_EMAIL_CHALLENGE_REMOVED.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes/challenge')
@@ -722,7 +722,7 @@ abstract class UsersApi {
 
   /// Regenerate backup codes with a verified challenge.
   ///
-  /// Replaces the backup codes using a verified backup codes challenge.
+  /// Removed: always fails with BACKUP_CODES_EMAIL_CHALLENGE_REMOVED.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes/challenge/regenerate')
@@ -732,7 +732,7 @@ abstract class UsersApi {
 
   /// Resend backup codes challenge code.
   ///
-  /// Resends the email code for a backup codes challenge.
+  /// Removed: always fails with BACKUP_CODES_EMAIL_CHALLENGE_REMOVED.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes/challenge/resend')
@@ -742,7 +742,7 @@ abstract class UsersApi {
 
   /// Verify backup codes challenge code.
   ///
-  /// Verifies a backup codes challenge code and returns the existing backup codes.
+  /// Removed: always fails with BACKUP_CODES_EMAIL_CHALLENGE_REMOVED.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes/challenge/verify')
@@ -760,7 +760,7 @@ abstract class UsersApi {
 
   /// Enable TOTP multi-factor authentication.
   ///
-  /// Enables TOTP two-factor authentication and returns backup codes. Requires sudo mode.
+  /// Enables TOTP two-factor authentication and returns a new set of backup codes, which replaces any existing ones. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/totp/enable')
@@ -847,7 +847,7 @@ abstract class UsersApi {
 
   /// Set WebAuthn two-factor authentication.
   ///
-  /// Sets whether passkeys are required as a second factor for password sign-in.
+  /// Sets whether passkeys are required as a second factor for password sign-in. Turning it on returns a new set of backup codes, which replaces any existing ones.
   ///
   /// [body] - Name not received - field will be skipped.
   @PUT('/users/@me/mfa/webauthn/two-factor')
