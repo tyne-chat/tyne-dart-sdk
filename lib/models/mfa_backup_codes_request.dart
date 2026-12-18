@@ -26,7 +26,7 @@ class MfaBackupCodesRequest {
   factory MfaBackupCodesRequest.fromJson(Map<String, Object?> json) =>
       _$MfaBackupCodesRequestFromJson(json);
 
-  /// Whether to regenerate backup codes
+  /// Must be true: existing backup codes cannot be shown again, only replaced
   @JsonKey(defaultValue: false)
   final bool regenerate;
 
