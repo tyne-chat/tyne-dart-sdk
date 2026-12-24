@@ -386,8 +386,11 @@ class GatewayConnection {
     _subscription = null;
     // Fork: an explicit close abandons a connect still in its handshake, and
     // closes the socket as _tearDownSocket does: on a pending handshake the
-    // close never completes (tyne-chat/tyne#1017).
+    // close never completes (tyne-chat/tyne#1017). The abandoned connect is no
+    // longer in flight either: whoever wants a connection next must start one,
+    // not wait for it (tyne-chat/tyne#1336).
     _connectGeneration++;
+    _connectInFlight = null;
     final WebSocketChannel? channel = _channel;
     _channel = null;
     try {
