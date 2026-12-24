@@ -57,6 +57,24 @@ MessageResponseSchema _$MessageResponseSchemaFromJson(
         'mention_roles',
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
       ),
+      subprofile: $checkedConvert(
+        'subprofile',
+        (v) => v == null
+            ? null
+            : MessageSubprofileResponseSchema.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
+      mentionPersonas: $checkedConvert(
+        'mention_personas',
+        (v) => (v as List<dynamic>?)
+            ?.map(
+              (e) => MessageSubprofileResponseSchema.fromJson(
+                e as Map<String, dynamic>,
+              ),
+            )
+            .toList(),
+      ),
       webhookId: $checkedConvert(
         'webhook_id',
         (v) => v as SnowflakeStringType?,
@@ -154,6 +172,14 @@ MessageResponseSchema _$MessageResponseSchemaFromJson(
             : ThreadChannelResponse.fromJson(v as Map<String, dynamic>),
       ),
       saved: $checkedConvert('saved', (v) => v as bool?),
+      command: $checkedConvert(
+        'command',
+        (v) => v == null
+            ? null
+            : MessageGuildCommandResponseSchema.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
       referencedMessage: $checkedConvert(
         'referenced_message',
         (v) => v == null
@@ -169,6 +195,7 @@ MessageResponseSchema _$MessageResponseSchemaFromJson(
     'channelId': 'channel_id',
     'mentionEveryone': 'mention_everyone',
     'mentionRoles': 'mention_roles',
+    'mentionPersonas': 'mention_personas',
     'webhookId': 'webhook_id',
     'editedTimestamp': 'edited_timestamp',
     'mentionChannels': 'mention_channels',
@@ -181,6 +208,8 @@ MessageResponseSchema _$MessageResponseSchemaFromJson(
 Map<String, dynamic> _$MessageResponseSchemaToJson(
   MessageResponseSchema instance,
 ) => <String, dynamic>{
+  'subprofile': ?instance.subprofile,
+  'mention_personas': ?instance.mentionPersonas,
   'id': instance.id,
   'channel_id': instance.channelId,
   'author': instance.author,
@@ -208,5 +237,6 @@ Map<String, dynamic> _$MessageResponseSchemaToJson(
   'call': ?instance.call,
   'thread': ?instance.thread,
   'saved': ?instance.saved,
+  'command': ?instance.command,
   'referenced_message': ?instance.referencedMessage,
 };

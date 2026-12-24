@@ -42,6 +42,10 @@ InstanceFeaturesSchema _$InstanceFeaturesSchemaFromJson(
         'phone_verification_enabled',
         (v) => v as bool? ?? false,
       ),
+      nsfwClassifierEnabled: $checkedConvert(
+        'nsfw_classifier_enabled',
+        (v) => v as bool?,
+      ),
       proxyAttachmentsThroughApi: $checkedConvert(
         'proxy_attachments_through_api',
         (v) => v as bool?,
@@ -110,6 +114,7 @@ InstanceFeaturesSchema _$InstanceFeaturesSchemaFromJson(
     'presignedAttachmentUploads': 'presigned_attachment_uploads',
     'emailsEnabled': 'emails_enabled',
     'phoneVerificationEnabled': 'phone_verification_enabled',
+    'nsfwClassifierEnabled': 'nsfw_classifier_enabled',
     'proxyAttachmentsThroughApi': 'proxy_attachments_through_api',
     'discoveryEnabled': 'discovery_enabled',
     'discoveryApplicationsPaused': 'discovery_applications_paused',
@@ -132,6 +137,7 @@ InstanceFeaturesSchema _$InstanceFeaturesSchemaFromJson(
 Map<String, dynamic> _$InstanceFeaturesSchemaToJson(
   InstanceFeaturesSchema instance,
 ) => <String, dynamic>{
+  'nsfw_classifier_enabled': ?instance.nsfwClassifierEnabled,
   'voice_enabled': instance.voiceEnabled,
   'stripe_enabled': instance.stripeEnabled,
   'premium_enabled': instance.premiumEnabled,
