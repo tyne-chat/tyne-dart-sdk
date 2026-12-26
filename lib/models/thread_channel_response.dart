@@ -23,7 +23,7 @@ class ThreadChannelResponse {
   const ThreadChannelResponse({
     required this.id,
     required this.type,
-    this.rtcP2p,
+    this.rtcRegion,
     this.topic,
     this.url,
     this.icon,
@@ -34,8 +34,8 @@ class ThreadChannelResponse {
     this.bitrate,
     this.userLimit,
     this.voiceConnectionLimit,
-    this.rtcRegion,
     this.name,
+    this.rtcP2p,
     this.moderatorsSeeAnonymousVotes,
     this.lastMessageId,
     this.lastPinTimestamp,
@@ -47,8 +47,8 @@ class ThreadChannelResponse {
     this.contentWarningText,
     this.rateLimitPerUser,
     this.nicks,
-    this.defaultTagSetting,
-    this.threadMetadata,
+    this.flags,
+    this.ownerPersonaId,
     this.appliedTags,
     this.messageCount,
     this.totalMessageSent,
@@ -61,7 +61,8 @@ class ThreadChannelResponse {
     this.defaultReactionEmoji,
     this.defaultSortOrder,
     this.defaultForumLayout,
-    this.flags,
+    this.defaultTagSetting,
+    this.threadMetadata,
   });
 
   factory ThreadChannelResponse.fromJson(Map<String, Object?> json) =>
@@ -229,6 +230,10 @@ class ThreadChannelResponse {
   @JsonKey(includeIfNull: false, name: 'default_tag_setting')
   final ThreadChannelResponseDefaultTagSettingDefaultTagSetting?
   defaultTagSetting;
+
+  /// The ID of the persona the owner started the thread as, absent when it was started as the account
+  @JsonKey(includeIfNull: false, name: 'owner_persona_id')
+  final SnowflakeStringType? ownerPersonaId;
 
   Map<String, Object?> toJson() => _$ThreadChannelResponseToJson(this);
 }

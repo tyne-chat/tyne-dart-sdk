@@ -26,6 +26,8 @@ abstract final class LimitKeys {
   static const String maxBioLength = 'max_bio_length';
   static const String maxBookmarks = 'max_bookmarks';
   static const String maxBotAttachmentFileSize = 'max_bot_attachment_file_size';
+  static const String maxCameraBitrate = 'max_camera_bitrate';
+  static const String maxCameraFrameRate = 'max_camera_frame_rate';
   static const String maxCameraResolution = 'max_camera_resolution';
   static const String maxChannelsPerCategory = 'max_channels_per_category';
   static const String maxCustomBackgrounds = 'max_custom_backgrounds';
@@ -44,6 +46,9 @@ abstract final class LimitKeys {
   static const String maxGuildInvites = 'max_guild_invites';
   static const String maxGuildMembers = 'max_guild_members';
   static const String maxGuildRoles = 'max_guild_roles';
+  static const String maxGuildSoundboardSoundsMore =
+      'max_guild_soundboard_sounds_more';
+  static const String maxGuildSoundboardSounds = 'max_guild_soundboard_sounds';
   static const String maxGuildStickersMore = 'max_guild_stickers_more';
   static const String maxGuildStickers = 'max_guild_stickers';
   static const String maxGuildVisits = 'max_guild_visits';
@@ -59,6 +64,8 @@ abstract final class LimitKeys {
       'max_private_channels_per_user';
   static const String maxReactionsPerMessage = 'max_reactions_per_message';
   static const String maxRelationships = 'max_relationships';
+  static const String maxScreenShareAudioBitrate =
+      'max_screen_share_audio_bitrate';
   static const String maxScreenShareBitrate = 'max_screen_share_bitrate';
   static const String maxScreenShareFrameRate = 'max_screen_share_frame_rate';
   static const String maxScreenShareResolution = 'max_screen_share_resolution';
@@ -69,6 +76,7 @@ abstract final class LimitKeys {
   static const String maxWebhooksPerGuild = 'max_webhooks_per_guild';
   static const String maxFavoriteTags = 'max_favorite_tags';
   static const String stickerMaxSize = 'sticker_max_size';
+  static const String voiceQosClass = 'voice_qos_class';
 
   static const List<String> values = <String>[
     avatarMaxSize,
@@ -88,6 +96,8 @@ abstract final class LimitKeys {
     maxBioLength,
     maxBookmarks,
     maxBotAttachmentFileSize,
+    maxCameraBitrate,
+    maxCameraFrameRate,
     maxCameraResolution,
     maxChannelsPerCategory,
     maxCustomBackgrounds,
@@ -105,6 +115,8 @@ abstract final class LimitKeys {
     maxGuildInvites,
     maxGuildMembers,
     maxGuildRoles,
+    maxGuildSoundboardSoundsMore,
+    maxGuildSoundboardSounds,
     maxGuildStickersMore,
     maxGuildStickers,
     maxGuildVisits,
@@ -119,6 +131,7 @@ abstract final class LimitKeys {
     maxPrivateChannelsPerUser,
     maxReactionsPerMessage,
     maxRelationships,
+    maxScreenShareAudioBitrate,
     maxScreenShareBitrate,
     maxScreenShareFrameRate,
     maxScreenShareResolution,
@@ -128,6 +141,7 @@ abstract final class LimitKeys {
     maxWebhooksPerGuild,
     maxFavoriteTags,
     stickerMaxSize,
+    voiceQosClass,
   ];
 
   static const Map<String, LimitScope> scopes = <String, LimitScope>{
@@ -148,6 +162,8 @@ abstract final class LimitKeys {
     maxBioLength: LimitScope.user,
     maxBookmarks: LimitScope.user,
     maxBotAttachmentFileSize: LimitScope.both,
+    maxCameraBitrate: LimitScope.user,
+    maxCameraFrameRate: LimitScope.user,
     maxCameraResolution: LimitScope.user,
     maxChannelsPerCategory: LimitScope.guild,
     maxCustomBackgrounds: LimitScope.user,
@@ -165,6 +181,8 @@ abstract final class LimitKeys {
     maxGuildInvites: LimitScope.guild,
     maxGuildMembers: LimitScope.guild,
     maxGuildRoles: LimitScope.guild,
+    maxGuildSoundboardSoundsMore: LimitScope.guild,
+    maxGuildSoundboardSounds: LimitScope.guild,
     maxGuildStickersMore: LimitScope.guild,
     maxGuildStickers: LimitScope.guild,
     maxGuildVisits: LimitScope.user,
@@ -179,6 +197,7 @@ abstract final class LimitKeys {
     maxPrivateChannelsPerUser: LimitScope.user,
     maxReactionsPerMessage: LimitScope.guild,
     maxRelationships: LimitScope.user,
+    maxScreenShareAudioBitrate: LimitScope.user,
     maxScreenShareBitrate: LimitScope.user,
     maxScreenShareFrameRate: LimitScope.user,
     maxScreenShareResolution: LimitScope.user,
@@ -188,5 +207,6 @@ abstract final class LimitKeys {
     maxWebhooksPerGuild: LimitScope.guild,
     maxFavoriteTags: LimitScope.user,
     stickerMaxSize: LimitScope.guild,
+    voiceQosClass: LimitScope.user,
   };
 }

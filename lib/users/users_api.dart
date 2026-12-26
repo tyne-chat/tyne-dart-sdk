@@ -58,6 +58,7 @@ import '../models/harvest_download_url_response.dart';
 import '../models/harvest_self_data_request.dart';
 import '../models/harvest_status_response_schema.dart';
 import '../models/harvest_status_response_schema_nullable.dart';
+import '../models/imported_conversation_response.dart';
 import '../models/mark_mentions_read_request.dart';
 import '../models/message_list_response.dart';
 import '../models/mfa_backup_codes_challenge_regenerate_request.dart';
@@ -80,6 +81,14 @@ import '../models/password_change_start_response.dart';
 import '../models/password_change_ticket_request.dart';
 import '../models/password_change_verify_request.dart';
 import '../models/password_change_verify_response.dart';
+import '../models/persona_avatar_import_request.dart';
+import '../models/persona_avatar_import_response.dart';
+import '../models/persona_avatar_upload_request.dart';
+import '../models/persona_avatar_upload_response.dart';
+import '../models/persona_banner_upload_request.dart';
+import '../models/persona_banner_upload_response.dart';
+import '../models/persona_batch_avatar_import_request.dart';
+import '../models/persona_batch_avatar_import_stream.dart';
 import '../models/play_integrity_age_submit_request.dart';
 import '../models/preload_messages_request.dart';
 import '../models/preload_messages_response.dart';
@@ -607,6 +616,16 @@ abstract class UsersApi {
     @Path('harvest_id') required SnowflakeType harvestId,
   });
 
+  /// Get your imported conversation with a placeholder.
+  ///
+  /// Your DM with a Discord import placeholder account when it holds imported messages: it can be opened again once closed (POST /users/@me/channels). The channel id is null for anyone else, or an empty DM.
+  ///
+  /// [userId] - The ID of the user.
+  @GET('/users/@me/imported-conversations/{user_id}')
+  Future<ImportedConversationResponse> getImportedConversation({
+    @Path('user_id') required SnowflakeType userId,
+  });
+
   /// List mentions for current user.
   ///
   /// Lists recent messages that mention the current user.
@@ -683,7 +702,7 @@ abstract class UsersApi {
 
   /// Get backup codes for multi-factor authentication.
   ///
-  /// Generates new MFA backup codes and invalidates the old ones. Requires sudo mode.
+  /// Generates new MFA backup codes and invalidates the old ones. Existing codes cannot be shown again, so `regenerate` must be true. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes')
@@ -693,7 +712,7 @@ abstract class UsersApi {
 
   /// Start backup codes challenge.
   ///
-  /// Starts an email challenge for viewing the existing backup codes.
+  /// Removed: always fails with BACKUP_CODES_EMAIL_CHALLENGE_REMOVED.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes/challenge')
@@ -703,7 +722,7 @@ abstract class UsersApi {
 
   /// Regenerate backup codes with a verified challenge.
   ///
-  /// Replaces the backup codes using a verified backup codes challenge.
+  /// Removed: always fails with BACKUP_CODES_EMAIL_CHALLENGE_REMOVED.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes/challenge/regenerate')
@@ -713,7 +732,7 @@ abstract class UsersApi {
 
   /// Resend backup codes challenge code.
   ///
-  /// Resends the email code for a backup codes challenge.
+  /// Removed: always fails with BACKUP_CODES_EMAIL_CHALLENGE_REMOVED.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes/challenge/resend')
@@ -723,7 +742,7 @@ abstract class UsersApi {
 
   /// Verify backup codes challenge code.
   ///
-  /// Verifies a backup codes challenge code and returns the existing backup codes.
+  /// Removed: always fails with BACKUP_CODES_EMAIL_CHALLENGE_REMOVED.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/backup-codes/challenge/verify')
@@ -741,7 +760,7 @@ abstract class UsersApi {
 
   /// Enable TOTP multi-factor authentication.
   ///
-  /// Enables TOTP two-factor authentication and returns backup codes. Requires sudo mode.
+  /// Enables TOTP two-factor authentication and returns a new set of backup codes, which replaces any existing ones. Requires sudo mode.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/users/@me/mfa/totp/enable')
@@ -828,7 +847,7 @@ abstract class UsersApi {
 
   /// Set WebAuthn two-factor authentication.
   ///
-  /// Sets whether passkeys are required as a second factor for password sign-in.
+  /// Sets whether passkeys are required as a second factor for password sign-in. Turning it on returns a new set of backup codes, which replaces any existing ones.
   ///
   /// [body] - Name not received - field will be skipped.
   @PUT('/users/@me/mfa/webauthn/two-factor')
@@ -972,6 +991,46 @@ abstract class UsersApi {
   @POST('/users/@me/password-change/verify')
   Future<PasswordChangeVerifyResponse> verifyPasswordChangeCode({
     @Body() required PasswordChangeVerifyRequest body,
+  });
+
+  /// Upload persona avatar.
+  ///
+  /// Uploads and processes an avatar image for a persona, hosting it on the instance CDN/storage.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @POST('/users/@me/personas/avatar')
+  Future<PersonaAvatarUploadResponse> uploadPersonaAvatar({
+    @Body() required PersonaAvatarUploadRequest body,
+  });
+
+  /// Upload persona banner.
+  ///
+  /// Uploads and processes a banner image for a persona, hosting it on the instance CDN/storage.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @POST('/users/@me/personas/banner')
+  Future<PersonaBannerUploadResponse> uploadPersonaBanner({
+    @Body() required PersonaBannerUploadRequest body,
+  });
+
+  /// Import persona avatar from remote URL.
+  ///
+  /// Downloads an avatar image from an external URL and stores it on the instance CDN/storage.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @POST('/users/@me/personas/import-avatar')
+  Future<PersonaAvatarImportResponse> importPersonaAvatar({
+    @Body() required PersonaAvatarImportRequest body,
+  });
+
+  /// Batch import persona avatars from remote URLs with streaming progress.
+  ///
+  /// Downloads up to 500 avatar images from external URLs and stores them on the instance CDN/storage, streaming NDJSON progress events.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @POST('/users/@me/personas/import-batch-avatars')
+  Future<PersonaBatchAvatarImportStream> importPersonaBatchAvatars({
+    @Body() required PersonaBatchAvatarImportRequest body,
   });
 
   @POST('/users/@me/play-integrity/challenge')

@@ -20,7 +20,7 @@ ThreadChannelResponse _$ThreadChannelResponseFromJson(
             ? ChannelType.$unknown
             : ChannelType.fromJson((v as num).toInt()),
       ),
-      rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
+      rtcRegion: $checkedConvert('rtc_region', (v) => v as String?),
       topic: $checkedConvert('topic', (v) => v as String?),
       url: $checkedConvert('url', (v) => v as String?),
       icon: $checkedConvert('icon', (v) => v as String?),
@@ -34,8 +34,8 @@ ThreadChannelResponse _$ThreadChannelResponseFromJson(
         'voice_connection_limit',
         (v) => (v as num?)?.toInt(),
       ),
-      rtcRegion: $checkedConvert('rtc_region', (v) => v as String?),
       name: $checkedConvert('name', (v) => v as String?),
+      rtcP2p: $checkedConvert('rtc_p2p', (v) => v as bool?),
       moderatorsSeeAnonymousVotes: $checkedConvert(
         'moderators_see_anonymous_votes',
         (v) => v as bool?,
@@ -86,19 +86,10 @@ ThreadChannelResponse _$ThreadChannelResponseFromJson(
           (k, e) => MapEntry(k, e as String),
         ),
       ),
-      defaultTagSetting: $checkedConvert(
-        'default_tag_setting',
-        (v) => v == null
-            ? null
-            : ThreadChannelResponseDefaultTagSettingDefaultTagSetting.fromJson(
-                v as String,
-              ),
-      ),
-      threadMetadata: $checkedConvert(
-        'thread_metadata',
-        (v) => v == null
-            ? null
-            : ThreadMetadataResponse.fromJson(v as Map<String, dynamic>),
+      flags: $checkedConvert('flags', (v) => (v as num?)?.toInt()),
+      ownerPersonaId: $checkedConvert(
+        'owner_persona_id',
+        (v) => v as SnowflakeStringType?,
       ),
       appliedTags: $checkedConvert(
         'applied_tags',
@@ -155,18 +146,31 @@ ThreadChannelResponse _$ThreadChannelResponseFromJson(
         'default_forum_layout',
         (v) => (v as num?)?.toInt(),
       ),
-      flags: $checkedConvert('flags', (v) => (v as num?)?.toInt()),
+      defaultTagSetting: $checkedConvert(
+        'default_tag_setting',
+        (v) => v == null
+            ? null
+            : ThreadChannelResponseDefaultTagSettingDefaultTagSetting.fromJson(
+                v as String,
+              ),
+      ),
+      threadMetadata: $checkedConvert(
+        'thread_metadata',
+        (v) => v == null
+            ? null
+            : ThreadMetadataResponse.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
   fieldKeyMap: const {
-    'rtcP2p': 'rtc_p2p',
+    'rtcRegion': 'rtc_region',
     'ownerId': 'owner_id',
     'guildId': 'guild_id',
     'parentId': 'parent_id',
     'userLimit': 'user_limit',
     'voiceConnectionLimit': 'voice_connection_limit',
-    'rtcRegion': 'rtc_region',
+    'rtcP2p': 'rtc_p2p',
     'moderatorsSeeAnonymousVotes': 'moderators_see_anonymous_votes',
     'lastMessageId': 'last_message_id',
     'lastPinTimestamp': 'last_pin_timestamp',
@@ -175,8 +179,7 @@ ThreadChannelResponse _$ThreadChannelResponseFromJson(
     'contentWarningLevel': 'content_warning_level',
     'contentWarningText': 'content_warning_text',
     'rateLimitPerUser': 'rate_limit_per_user',
-    'defaultTagSetting': 'default_tag_setting',
-    'threadMetadata': 'thread_metadata',
+    'ownerPersonaId': 'owner_persona_id',
     'appliedTags': 'applied_tags',
     'messageCount': 'message_count',
     'totalMessageSent': 'total_message_sent',
@@ -188,6 +191,8 @@ ThreadChannelResponse _$ThreadChannelResponseFromJson(
     'defaultReactionEmoji': 'default_reaction_emoji',
     'defaultSortOrder': 'default_sort_order',
     'defaultForumLayout': 'default_forum_layout',
+    'defaultTagSetting': 'default_tag_setting',
+    'threadMetadata': 'thread_metadata',
   },
 );
 
@@ -235,4 +240,5 @@ Map<String, dynamic> _$ThreadChannelResponseToJson(
   'default_sort_order': ?instance.defaultSortOrder,
   'default_forum_layout': ?instance.defaultForumLayout,
   'default_tag_setting': ?instance.defaultTagSetting,
+  'owner_persona_id': ?instance.ownerPersonaId,
 };
