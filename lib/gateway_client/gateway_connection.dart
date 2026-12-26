@@ -470,6 +470,10 @@ class GatewayConnection {
     _cancelReconnectTimer();
     _reconnectAttempts = 0;
     _connectedAt = null;
+    // Fork: as in [_closeTransport], a connect still in its handshake is
+    // abandoned, not waited for (tyne-chat/tyne#1336).
+    _connectGeneration++;
+    _connectInFlight = null;
     await _tearDownSocket();
     _setState(GatewayState.disconnected);
   }
