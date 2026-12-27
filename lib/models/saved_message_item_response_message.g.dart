@@ -58,6 +58,24 @@ SavedMessageItemResponseMessage _$SavedMessageItemResponseMessageFromJson(
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
       ),
       pollQuestion: $checkedConvert('poll_question', (v) => v as String?),
+      subprofile: $checkedConvert(
+        'subprofile',
+        (v) => v == null
+            ? null
+            : MessageSubprofileResponseSchema.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
+      mentionPersonas: $checkedConvert(
+        'mention_personas',
+        (v) => (v as List<dynamic>?)
+            ?.map(
+              (e) => MessageSubprofileResponseSchema.fromJson(
+                e as Map<String, dynamic>,
+              ),
+            )
+            .toList(),
+      ),
       webhookId: $checkedConvert(
         'webhook_id',
         (v) => v as SnowflakeStringType?,
@@ -134,6 +152,14 @@ SavedMessageItemResponseMessage _$SavedMessageItemResponseMessageFromJson(
                 v as Map<String, dynamic>,
               ),
       ),
+      command: $checkedConvert(
+        'command',
+        (v) => v == null
+            ? null
+            : MessageGuildCommandResponseSchema.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
     );
     return val;
   },
@@ -142,6 +168,7 @@ SavedMessageItemResponseMessage _$SavedMessageItemResponseMessageFromJson(
     'mentionEveryone': 'mention_everyone',
     'mentionRoles': 'mention_roles',
     'pollQuestion': 'poll_question',
+    'mentionPersonas': 'mention_personas',
     'webhookId': 'webhook_id',
     'editedTimestamp': 'edited_timestamp',
     'mentionChannels': 'mention_channels',
@@ -153,6 +180,8 @@ SavedMessageItemResponseMessage _$SavedMessageItemResponseMessageFromJson(
 Map<String, dynamic> _$SavedMessageItemResponseMessageToJson(
   SavedMessageItemResponseMessage instance,
 ) => <String, dynamic>{
+  'subprofile': ?instance.subprofile,
+  'mention_personas': ?instance.mentionPersonas,
   'id': instance.id,
   'channel_id': instance.channelId,
   'author': instance.author,
@@ -175,5 +204,6 @@ Map<String, dynamic> _$SavedMessageItemResponseMessageToJson(
   'message_reference': ?instance.messageReference,
   'message_snapshots': ?instance.messageSnapshots,
   'call': ?instance.call,
+  'command': ?instance.command,
   'poll_question': instance.pollQuestion,
 };

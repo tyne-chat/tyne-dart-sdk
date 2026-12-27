@@ -11,6 +11,8 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'AccountHandoffRequest': AccountHandoffRequest.fromJson,
   'AccountHandoffResponse': AccountHandoffResponse.fromJson,
   'ActiveThreadsResponse': ActiveThreadsResponse.fromJson,
+  'AddReactionBodySchema': AddReactionBodySchema.fromJson,
+  'AddReactionBodySchemaVariant1': AddReactionBodySchemaVariant1.fromJson,
   'AgeRangeSubmitRequest': AgeRangeSubmitRequest.fromJson,
   'AgeRangeSubmitResponse': AgeRangeSubmitResponse.fromJson,
   'AllowedMentionsRequest': AllowedMentionsRequest.fromJson,
@@ -99,6 +101,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'ChannelOverwriteResponse': ChannelOverwriteResponse.fromJson,
   'ChannelPartialResponse': ChannelPartialResponse.fromJson,
   'ChannelPartialResponseRecipients': ChannelPartialResponseRecipients.fromJson,
+  'ChannelPersonaMentionItemSchema': ChannelPersonaMentionItemSchema.fromJson,
   'ChannelPinResponse': ChannelPinResponse.fromJson,
   'ChannelPinResponseMessage': ChannelPinResponseMessage.fromJson,
   'ChannelPinResponseMessageCall': ChannelPinResponseMessageCall.fromJson,
@@ -107,6 +110,11 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'ChannelPinsResponse': ChannelPinsResponse.fromJson,
   'ChannelPositionUpdateRequestItem': ChannelPositionUpdateRequestItem.fromJson,
   'ChannelResponse': ChannelResponse.fromJson,
+  'ChannelSignalBarEnabledRequestSchema':
+      ChannelSignalBarEnabledRequestSchema.fromJson,
+  'ChannelSignalEntrySchema': ChannelSignalEntrySchema.fromJson,
+  'ChannelSignalToggleRequestSchema': ChannelSignalToggleRequestSchema.fromJson,
+  'ChannelSignalsResponseSchema': ChannelSignalsResponseSchema.fromJson,
   'ChannelSlowmodeStateResponse': ChannelSlowmodeStateResponse.fromJson,
   'ChannelThreadsAssignmentResponse': ChannelThreadsAssignmentResponse.fromJson,
   'ChannelUpdateForumRequestBody': ChannelUpdateForumRequestBody.fromJson,
@@ -381,6 +389,19 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
       GuildCategoryChannelCreateRequest.fromJson,
   'GuildCategoryChannelCreateRequestPermissionOverwrites':
       GuildCategoryChannelCreateRequestPermissionOverwrites.fromJson,
+  'GuildCommandCountSchema': GuildCommandCountSchema.fromJson,
+  'GuildCommandCountSetRequestSchema':
+      GuildCommandCountSetRequestSchema.fromJson,
+  'GuildCommandCounterInputSchema': GuildCommandCounterInputSchema.fromJson,
+  'GuildCommandCounterSchema': GuildCommandCounterSchema.fromJson,
+  'GuildCommandCreateRequestSchema': GuildCommandCreateRequestSchema.fromJson,
+  'GuildCommandPreviewRequestSchema': GuildCommandPreviewRequestSchema.fromJson,
+  'GuildCommandPreviewResponseSchema':
+      GuildCommandPreviewResponseSchema.fromJson,
+  'GuildCommandResponseSchema': GuildCommandResponseSchema.fromJson,
+  'GuildCommandRunRequestSchema': GuildCommandRunRequestSchema.fromJson,
+  'GuildCommandTemplateIssueSchema': GuildCommandTemplateIssueSchema.fromJson,
+  'GuildCommandUpdateRequestSchema': GuildCommandUpdateRequestSchema.fromJson,
   'GuildCreateRequest': GuildCreateRequest.fromJson,
   'GuildDeleteRequest': GuildDeleteRequest.fromJson,
   'GuildDsaReportFlowRequest': GuildDsaReportFlowRequest.fromJson,
@@ -433,6 +454,9 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
       GuildSelfAssignableRoleSectionsUpdateRequestSections.fromJson,
   'GuildSelfAssignableRoleSectionsUpdateRequestSectionsRoles':
       GuildSelfAssignableRoleSectionsUpdateRequestSectionsRoles.fromJson,
+  'GuildSignalBarSettingsSchema': GuildSignalBarSettingsSchema.fromJson,
+  'GuildSignalBarSettingsSchemaInput':
+      GuildSignalBarSettingsSchemaInput.fromJson,
   'GuildSoundboardSoundCreateRequest':
       GuildSoundboardSoundCreateRequest.fromJson,
   'GuildSoundboardSoundListResponse': GuildSoundboardSoundListResponse.fromJson,
@@ -488,6 +512,8 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'IdentifyRequest': IdentifyRequest.fromJson,
   'IdentifyResponse': IdentifyResponse.fromJson,
   'IdentifyResponseRegistration': IdentifyResponseRegistration.fromJson,
+  'ImportedConversationResponse': ImportedConversationResponse.fromJson,
+  'IndicateTypingRequestSchema': IndicateTypingRequestSchema.fromJson,
   'IneligibleSwitchToListPriceResponse':
       IneligibleSwitchToListPriceResponse.fromJson,
   'InstanceAccountIdentityResponse': InstanceAccountIdentityResponse.fromJson,
@@ -546,6 +572,8 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'IpAuthorizationPollResponse': IpAuthorizationPollResponse.fromJson,
   'JoinSound': JoinSound.fromJson,
   'JoinSoundInput': JoinSoundInput.fromJson,
+  'LegacyMessageSubprofileRequestSchema':
+      LegacyMessageSubprofileRequestSchema.fromJson,
   'LibredeskWebhook': LibredeskWebhook.fromJson,
   'LibredeskWebhookPayload': LibredeskWebhookPayload.fromJson,
   'LibredeskWebhookPayloadAttachments':
@@ -566,6 +594,8 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'MessageDsaReportFlowRequest': MessageDsaReportFlowRequest.fromJson,
   'MessageEmbedChildResponse': MessageEmbedChildResponse.fromJson,
   'MessageEmbedResponse': MessageEmbedResponse.fromJson,
+  'MessageGuildCommandResponseSchema':
+      MessageGuildCommandResponseSchema.fromJson,
   'MessagePollResponse': MessagePollResponse.fromJson,
   'MessagePollResponseAnswers': MessagePollResponseAnswers.fromJson,
   'MessagePollResponseAnswersPollMedia':
@@ -577,6 +607,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'MessagePollResponseResultsAnswerCounts':
       MessagePollResponseResultsAnswerCounts.fromJson,
   'MessagePurgeResponse': MessagePurgeResponse.fromJson,
+  'MessageReactionPersonaEntry': MessageReactionPersonaEntry.fromJson,
   'MessageReactionResponse': MessageReactionResponse.fromJson,
   'MessageReactionResponseEmoji': MessageReactionResponseEmoji.fromJson,
   'MessageReferenceRequest': MessageReferenceRequest.fromJson,
@@ -597,6 +628,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'MessageSearchResultsResponse': MessageSearchResultsResponse.fromJson,
   'MessageSnapshotResponse': MessageSnapshotResponse.fromJson,
   'MessageStickerResponse': MessageStickerResponse.fromJson,
+  'MessageSubprofileResponseSchema': MessageSubprofileResponseSchema.fromJson,
   'MfaBackupCodesChallengeRegenerateRequest':
       MfaBackupCodesChallengeRegenerateRequest.fromJson,
   'MfaBackupCodesChallengeResendRequest':
@@ -734,6 +766,76 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'PendingSubscriptionChangeResponseVariant1':
       PendingSubscriptionChangeResponseVariant1.fromJson,
   'PermissionOverwriteCreateRequest': PermissionOverwriteCreateRequest.fromJson,
+  'PersonaAvatarImportRequest': PersonaAvatarImportRequest.fromJson,
+  'PersonaAvatarImportResponse': PersonaAvatarImportResponse.fromJson,
+  'PersonaAvatarUploadRequest': PersonaAvatarUploadRequest.fromJson,
+  'PersonaAvatarUploadResponse': PersonaAvatarUploadResponse.fromJson,
+  'PersonaBannerUploadRequest': PersonaBannerUploadRequest.fromJson,
+  'PersonaBannerUploadResponse': PersonaBannerUploadResponse.fromJson,
+  'PersonaBatchAvatarImportRequest': PersonaBatchAvatarImportRequest.fromJson,
+  'PersonaBlockResponseSchema': PersonaBlockResponseSchema.fromJson,
+  'PersonaBulkDeleteRequestSchema': PersonaBulkDeleteRequestSchema.fromJson,
+  'PersonaChannelStateSchema': PersonaChannelStateSchema.fromJson,
+  'PersonaChannelStateUpdateRequestSchema':
+      PersonaChannelStateUpdateRequestSchema.fromJson,
+  'PersonaChannelStatesResponseSchema':
+      PersonaChannelStatesResponseSchema.fromJson,
+  'PersonaCreateRequestSchema': PersonaCreateRequestSchema.fromJson,
+  'PersonaGroupCreateRequestSchema': PersonaGroupCreateRequestSchema.fromJson,
+  'PersonaGroupMembersRequestSchema': PersonaGroupMembersRequestSchema.fromJson,
+  'PersonaGroupMembersRequestSchemaChanges':
+      PersonaGroupMembersRequestSchemaChanges.fromJson,
+  'PersonaGroupResponseSchema': PersonaGroupResponseSchema.fromJson,
+  'PersonaGroupUpdateRequestSchema': PersonaGroupUpdateRequestSchema.fromJson,
+  'PersonaImportActionSchema': PersonaImportActionSchema.fromJson,
+  'PersonaImportApplyRequestSchema': PersonaImportApplyRequestSchema.fromJson,
+  'PersonaImportApplyResponseSchema': PersonaImportApplyResponseSchema.fromJson,
+  'PersonaImportApplyResponseSchemaDropped':
+      PersonaImportApplyResponseSchemaDropped.fromJson,
+  'PersonaImportCandidateSchema': PersonaImportCandidateSchema.fromJson,
+  'PersonaImportClashSchema': PersonaImportClashSchema.fromJson,
+  'PersonaImportDifferenceSchema': PersonaImportDifferenceSchema.fromJson,
+  'PersonaImportImageRefSchema': PersonaImportImageRefSchema.fromJson,
+  'PersonaImportImageRefSchemaVariant1':
+      PersonaImportImageRefSchemaVariant1.fromJson,
+  'PersonaImportImageRequest': PersonaImportImageRequest.fromJson,
+  'PersonaImportImageResponse': PersonaImportImageResponse.fromJson,
+  'PersonaImportImageSourcesSchema': PersonaImportImageSourcesSchema.fromJson,
+  'PersonaImportImageSourcesSchemaAvatar':
+      PersonaImportImageSourcesSchemaAvatar.fromJson,
+  'PersonaImportImageSourcesSchemaBanner':
+      PersonaImportImageSourcesSchemaBanner.fromJson,
+  'PersonaImportItemSchema': PersonaImportItemSchema.fromJson,
+  'PersonaImportPreviewEntrySchema': PersonaImportPreviewEntrySchema.fromJson,
+  'PersonaImportPreviewMemberSchema': PersonaImportPreviewMemberSchema.fromJson,
+  'PersonaImportPreviewRequestSchema':
+      PersonaImportPreviewRequestSchema.fromJson,
+  'PersonaImportPreviewRequestSchemaDisplayTag':
+      PersonaImportPreviewRequestSchemaDisplayTag.fromJson,
+  'PersonaImportPreviewResponseSchema':
+      PersonaImportPreviewResponseSchema.fromJson,
+  'PersonaImportPreviewResponseSchemaDisplayTag':
+      PersonaImportPreviewResponseSchemaDisplayTag.fromJson,
+  'PersonaLookupItemSchema': PersonaLookupItemSchema.fromJson,
+  'PersonaLookupRequestSchema': PersonaLookupRequestSchema.fromJson,
+  'PersonaLookupRequestSchemaPersonas':
+      PersonaLookupRequestSchemaPersonas.fromJson,
+  'PersonaMentionableByBulkRequestSchema':
+      PersonaMentionableByBulkRequestSchema.fromJson,
+  'PersonaMentionableByBulkRequestSchemaPersonas':
+      PersonaMentionableByBulkRequestSchemaPersonas.fromJson,
+  'PersonaResponseSchema': PersonaResponseSchema.fromJson,
+  'PersonaRestoreResponseSchema': PersonaRestoreResponseSchema.fromJson,
+  'PersonaSettingsResponseSchema': PersonaSettingsResponseSchema.fromJson,
+  'PersonaSettingsUpdateRequestSchema':
+      PersonaSettingsUpdateRequestSchema.fromJson,
+  'PersonaTagSchema': PersonaTagSchema.fromJson,
+  'PersonaTagSchemaInput': PersonaTagSchemaInput.fromJson,
+  'PersonaUpdateRequestSchema': PersonaUpdateRequestSchema.fromJson,
+  'PersonaVisibilityBulkRequestSchema':
+      PersonaVisibilityBulkRequestSchema.fromJson,
+  'PersonaVisibilityBulkRequestSchemaPersonas':
+      PersonaVisibilityBulkRequestSchemaPersonas.fromJson,
   'PlayIntegrityAgeSubmitRequest': PlayIntegrityAgeSubmitRequest.fromJson,
   'PlutoniumPageAssignmentResponse': PlutoniumPageAssignmentResponse.fromJson,
   'PlutoniumWithdrawRequest': PlutoniumWithdrawRequest.fromJson,
@@ -779,6 +881,8 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'ProfileBadgePreviewResponse': ProfileBadgePreviewResponse.fromJson,
   'ProfileBadgeResponse': ProfileBadgeResponse.fromJson,
   'ProfileBadgeResponseDetails': ProfileBadgeResponseDetails.fromJson,
+  'PublicPersonaListResponseSchema': PublicPersonaListResponseSchema.fromJson,
+  'PublicPersonaResponseSchema': PublicPersonaResponseSchema.fromJson,
   'PushRotateRequest': PushRotateRequest.fromJson,
   'PushRotateRequestKeys': PushRotateRequestKeys.fromJson,
   'PushSubscribeRequest': PushSubscribeRequest.fromJson,
@@ -787,6 +891,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'PushSubscriptionsListResponse': PushSubscriptionsListResponse.fromJson,
   'PushSubscriptionsListResponseSubscriptions':
       PushSubscriptionsListResponseSubscriptions.fromJson,
+  'ReactionUserItemResponse': ReactionUserItemResponse.fromJson,
   'ReactionUsersPageResponse': ReactionUsersPageResponse.fromJson,
   'ReadStateAckBulkRequest': ReadStateAckBulkRequest.fromJson,
   'ReadStateAckBulkRequestReadStates':
@@ -865,7 +970,15 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'SelfServeRefundEligibilityResponse':
       SelfServeRefundEligibilityResponse.fromJson,
   'SelfServeRefundResponse': SelfServeRefundResponse.fromJson,
+  'ServerListButtonsSchema': ServerListButtonsSchema.fromJson,
   'SignInLinkRequest': SignInLinkRequest.fromJson,
+  'SignalBarResponseSchema': SignalBarResponseSchema.fromJson,
+  'SignalBarSignalSchema': SignalBarSignalSchema.fromJson,
+  'SignalBarUpdateRequestSchema': SignalBarUpdateRequestSchema.fromJson,
+  'SignalBarUpdateRequestSchemaSignals':
+      SignalBarUpdateRequestSchemaSignals.fromJson,
+  'SignatureEmojiSchema': SignatureEmojiSchema.fromJson,
+  'SignatureEmojiSchemaInput': SignatureEmojiSchemaInput.fromJson,
   'SinglepartPresignedAttachmentUploadResponseItem':
       SinglepartPresignedAttachmentUploadResponseItem.fromJson,
   'SlackWebhookRequest': SlackWebhookRequest.fromJson,
@@ -993,6 +1106,16 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'UserSettingsUpdateRequest': UserSettingsUpdateRequest.fromJson,
   'UserSettingsUpdateRequestGuildFolders':
       UserSettingsUpdateRequestGuildFolders.fromJson,
+  'UserSignalChatSchema': UserSignalChatSchema.fromJson,
+  'UserSignalRefSchema': UserSignalRefSchema.fromJson,
+  'UserSignalsPersonaRequestSchema': UserSignalsPersonaRequestSchema.fromJson,
+  'UserSignalsPersonaResponseSchema': UserSignalsPersonaResponseSchema.fromJson,
+  'UserSignalsResponseSchema': UserSignalsResponseSchema.fromJson,
+  'UserSignalsRestoreActionSchema': UserSignalsRestoreActionSchema.fromJson,
+  'UserSignalsRestoreResponseSchema': UserSignalsRestoreResponseSchema.fromJson,
+  'UserSignalsRestoreResponseSchemaChats':
+      UserSignalsRestoreResponseSchemaChats.fromJson,
+  'UserSignalsUpdateRequestSchema': UserSignalsUpdateRequestSchema.fromJson,
   'UserTagCheckResponse': UserTagCheckResponse.fromJson,
   'UserUpdateResponse': UserUpdateResponse.fromJson,
   'UserUpdateResponsePendingBulkMessageDeletion':
