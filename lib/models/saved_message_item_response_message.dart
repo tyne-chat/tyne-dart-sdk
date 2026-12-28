@@ -5,6 +5,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
 import 'message_subprofile_response_schema.dart';
+import 'int32_type.dart';
 import 'snowflake_string_type.dart';
 import 'user_partial_response.dart';
 import 'message_type.dart';
@@ -38,6 +39,7 @@ class SavedMessageItemResponseMessage {
     required this.pollQuestion,
     this.subprofile,
     this.mentionPersonas,
+    this.version,
     this.webhookId,
     this.editedTimestamp,
     this.mentionChannels,
@@ -61,6 +63,10 @@ class SavedMessageItemResponseMessage {
   /// The personas mentioned in the message, its embeds or what it forwards, shown as a message sent as them would show them; absent when there are none
   @JsonKey(includeIfNull: false, name: 'mention_personas')
   final List<MessageSubprofileResponseSchema>? mentionPersonas;
+
+  /// Rises every time the message is changed: of two copies of it, the one with the higher number is newer. Reactions, poll votes, and a new name or picture of its author or persona do not raise it. Absent when unknown
+  @JsonKey(includeIfNull: false)
+  final Int32Type? version;
 
   /// The unique identifier (snowflake) for this message
   @JsonKey(defaultValue: '')

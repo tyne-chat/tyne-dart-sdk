@@ -4,6 +4,7 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'int32_type.dart';
 import 'message_attachment_response.dart';
 import 'message_channel_mention_response.dart';
 import 'message_embed_response.dart';
@@ -41,6 +42,7 @@ class MessageResponseSchema {
     required this.mentionRoles,
     this.subprofile,
     this.mentionPersonas,
+    this.version,
     this.webhookId,
     this.editedTimestamp,
     this.mentionChannels,
@@ -70,6 +72,10 @@ class MessageResponseSchema {
   /// The personas mentioned in the message, its embeds or what it forwards, shown as a message sent as them would show them; absent when there are none
   @JsonKey(includeIfNull: false, name: 'mention_personas')
   final List<MessageSubprofileResponseSchema>? mentionPersonas;
+
+  /// Rises every time the message is changed: of two copies of it, the one with the higher number is newer. Reactions, poll votes, and a new name or picture of its author or persona do not raise it. Absent when unknown
+  @JsonKey(includeIfNull: false)
+  final Int32Type? version;
 
   /// The unique identifier (snowflake) for this message
   @JsonKey(defaultValue: '')

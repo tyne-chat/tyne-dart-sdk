@@ -75,6 +75,7 @@ MessageResponseSchema _$MessageResponseSchemaFromJson(
             )
             .toList(),
       ),
+      version: $checkedConvert('version', (v) => (v as num?)?.toInt()),
       webhookId: $checkedConvert(
         'webhook_id',
         (v) => v as SnowflakeStringType?,
@@ -210,6 +211,7 @@ Map<String, dynamic> _$MessageResponseSchemaToJson(
 ) => <String, dynamic>{
   'subprofile': ?instance.subprofile,
   'mention_personas': ?instance.mentionPersonas,
+  'version': ?instance.version,
   'id': instance.id,
   'channel_id': instance.channelId,
   'author': instance.author,
