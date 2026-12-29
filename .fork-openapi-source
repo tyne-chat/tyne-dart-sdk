@@ -1,0 +1,11 @@
+# Written by fluxer-mobile-tools scripts/regen_dart_sdk.sh. Do not edit.
+# lib/ was generated from .fork-openapi.json: the fork's OpenAPI spec,
+# its additions overlaid on upstream fluxer's spec at upstream_spec_commit,
+# the spec the upstream SDK this branch is based on (upstream_sdk_commit) was
+# generated from; upstream_spec_match says whether it reproduces that SDK exactly.
+upstream_spec_commit=b2ede47c59b12d2ee81e23702612ad63ff2d157b
+upstream_sdk_commit=763b7c161af518eacce287e795109c6d5ffcd19e
+upstream_spec_match=exact
+# .fork-constants.json also holds constants upstream retired after upstream_spec_commit, which
+# upstream's SDK still declares; they go when it drops them (tyne-chat/tyne#1280).
+retired_constants_kept=/gatewayErrorCodes/VOICE_P2P_NATIVE_REQUIRED
