@@ -4,6 +4,8 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
+import 'message_subprofile_response_schema.dart';
+import 'int32_type.dart';
 import 'snowflake_string_type.dart';
 import 'user_partial_response.dart';
 import 'message_type.dart';
@@ -17,6 +19,7 @@ import 'channel_pin_response_message_message_reference.dart';
 import 'message_snapshot_response.dart';
 import 'channel_pin_response_message_call.dart';
 import 'thread_channel_response.dart';
+import 'message_guild_command_response_schema.dart';
 
 part 'channel_pin_response_message.g.dart';
 
@@ -35,6 +38,9 @@ class ChannelPinResponseMessage {
     required this.tts,
     required this.mentions,
     required this.mentionRoles,
+    this.subprofile,
+    this.mentionPersonas,
+    this.version,
     this.webhookId,
     this.editedTimestamp,
     this.mentionChannels,
@@ -49,10 +55,23 @@ class ChannelPinResponseMessage {
     this.call,
     this.thread,
     this.saved,
+    this.command,
   });
 
   factory ChannelPinResponseMessage.fromJson(Map<String, Object?> json) =>
       _$ChannelPinResponseMessageFromJson(json);
+
+  /// Optional subprofile persona information
+  @JsonKey(includeIfNull: false)
+  final MessageSubprofileResponseSchema? subprofile;
+
+  /// The personas mentioned in the message, its embeds or what it forwards, shown as a message sent as them would show them; absent when there are none
+  @JsonKey(includeIfNull: false, name: 'mention_personas')
+  final List<MessageSubprofileResponseSchema>? mentionPersonas;
+
+  /// Rises every time the message is changed: of two copies of it, the one with the higher number is newer. Reactions, poll votes, and a new name or picture of its author or persona do not raise it. Absent when unknown
+  @JsonKey(includeIfNull: false)
+  final Int32Type? version;
 
   /// The unique identifier (snowflake) for this message
   @JsonKey(defaultValue: '')
@@ -155,6 +174,10 @@ class ChannelPinResponseMessage {
   /// Whether the current user has saved this message. Present only when the request asked for it with with_saved and the saved state could be read
   @JsonKey(includeIfNull: false)
   final bool? saved;
+
+  /// The server command that made this message; absent for other messages and after an edit
+  @JsonKey(includeIfNull: false)
+  final MessageGuildCommandResponseSchema? command;
 
   Map<String, Object?> toJson() => _$ChannelPinResponseMessageToJson(this);
 }
