@@ -763,6 +763,10 @@ enum ApiErrorCode {
   backupCodesEmailChallengeRemoved('BACKUP_CODES_EMAIL_CHALLENGE_REMOVED'),
   @JsonValue('BACKUP_CODES_REQUIRE_TWO_FACTOR')
   backupCodesRequireTwoFactor('BACKUP_CODES_REQUIRE_TWO_FACTOR'),
+  @JsonValue('MEDIA_PROCESSING_BUSY')
+  mediaProcessingBusy('MEDIA_PROCESSING_BUSY'),
+  @JsonValue('ATTACHMENT_CANNOT_BE_PROCESSED')
+  attachmentCannotBeProcessed('ATTACHMENT_CANNOT_BE_PROCESSED'),
   @JsonValue('UNKNOWN_REPORT')
   unknownReport('UNKNOWN_REPORT'),
   @JsonValue('UNKNOWN_ROLE')
